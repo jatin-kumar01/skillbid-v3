@@ -15,8 +15,9 @@ public class CorsConfig {
     @Bean
     public CorsWebFilter corsWebFilter() {
         CorsConfiguration corsConfig = new CorsConfiguration();
-//        corsConfig.setAllowedOrigins(Collections.singletonList("http://localhost:5173"));
-        corsConfig.setAllowedOrigins(Arrays.asList(
+        corsConfig.setAllowedOriginPatterns(Arrays.asList(
+                "https://skillbid-v3-five.vercel.app",
+                "https://*.vercel.app",
                 "http://localhost:3000",
                 "http://localhost:5173"
         ));
