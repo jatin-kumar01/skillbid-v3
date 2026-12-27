@@ -11,6 +11,7 @@ spring:
         cors-configurations:
           '[/**]':
             allowedOriginPatterns:
+              - "https://skillbid-v3-five.vercel.app"
               - "https://*.vercel.app"
               - "http://localhost:*"
             allowedMethods:
