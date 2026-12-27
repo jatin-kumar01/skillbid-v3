@@ -1844,7 +1844,7 @@ export default function App() {
       };
 
       if (suspendedEmails.includes((userObj.email || "").toLowerCase())) {
-        setAuthError("Admin ne currently aapka account suspend kar diya hai.");
+        setAuthError("Your account has been suspended by an administrator.");
         setLoading(false);
         return;
       }
@@ -1854,7 +1854,7 @@ export default function App() {
       const msg =
           err.response?.data?.message ||
           err.response?.data?.error ||
-          "Backend se connect nahi hua (localhost:8080) ya credentials galat hain.";
+          "Unable to connect to the backend (localhost:8080) or invalid credentials";
       setAuthError(msg);
     } finally {
       setLoading(false);
@@ -1875,7 +1875,7 @@ export default function App() {
         password,
         role: regRole,
       });
-      setAuthSuccess("Account create ho gaya! Ab Sign In karein.");
+      setAuthSuccess("Account created successfully! Please sign in.");
       setAuthMode("login");
       setFullName("");
       setPassword("");
@@ -1883,7 +1883,7 @@ export default function App() {
       const msg =
           err.response?.data?.message ||
           err.response?.data?.error ||
-          "Registration fail hua. Check karein ki localhost:8080 backend chal raha hai.";
+          "Registration failed. Please make sure the backend at localhost:8080 is running.";
       setAuthError(msg);
     } finally {
       setLoading(false);
